@@ -1,0 +1,314 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #ede7f6;
+  color: #333;
+}
+
+/* Sticky Navbar */
+.navbar {
+  background: #b19cd9;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar nav a {
+  margin-left: 20px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+.hamburger div {
+  width: 25px;
+  height: 3px;
+  background: white;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(to right, #ede7f6, #f3e5f5);
+}
+.hero .cta {
+  margin-top: 1rem;
+  padding: 10px 25px;
+  background: #b19cd9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero .cta:hover {
+  background: #9a7bd4;
+}
+
+/* Cards */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem 2rem;
+  align-items: center;
+}
+
+.card-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 800px;
+  gap: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Alternate left/right using classes */
+.card-left {
+  flex-direction: row;
+}
+
+.card-right {
+  flex-direction: row-reverse;
+}
+
+/* Card itself */
+.card {
+  background: linear-gradient(135deg, #b19cd9, #d1b3f0);
+  color: white;
+  padding: 2rem;
+  width: 200px;
+  height: 150px;
+  text-align: left;
+  text-decoration: none;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  background: linear-gradient(135deg, #9a7bd4, #bfa0e0);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.card span {
+  font-weight: bold;
+}
+
+.card-info {
+  flex: 1;
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* Initial state for cards (before scroll) */
+/* Initial positions for scroll-in */
+/* Initial positions for scroll-in */
+.card-left {
+  transform: translateX(-80px) translateY(40px);
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.card-right {
+  transform: translateX(80px) translateY(40px);
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* Animate when in view */
+.card-section.animate-in {
+  transform: translateX(0) translateY(0);
+  opacity: 1;
+}
+
+
+
+/* Mobile: stack everything */
+@media (max-width: 768px) {
+  .card-section {
+    flex-direction: column !important;
+    text-align: center;
+  }
+  .card-info {
+    text-align: center;
+  }
+}
+
+/* Why Choose Section */
+.why-choose {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #f3e5f5;
+}
+
+.why-choose h2 {
+  margin-bottom: 2rem;
+}
+
+/* Use grid for cards */
+/* Why Choose Us - Horizontal Cards */
+.why-choose .cards-container {
+  display: flex;             /* Use flex for horizontal layout */
+  flex-direction: row;       /* Row layout (default, explicit) */
+  gap: 20px;                 /* Space between cards */
+  justify-content: center;   /* Center cards horizontally */
+  flex-wrap: wrap;           /* Wrap to next line on smaller screens */
+}
+
+.why-choose .card {
+  flex: 0 0 220px;           /* Fixed width for each card */
+  min-width: 220px;
+  transition: none;          /* Disable transitions */
+
+}
+
+.why-choose .card:hover {
+  transform: none;           /* Remove hover transform */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Keep original shadow */
+}
+
+/* Customer Reviews - Horizontal Cards */
+.customer-reviews .cards-container {
+  display: flex;             /* Horizontal layout */
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;   /* Center horizontally */
+  flex-wrap: wrap;           /* Wrap on smaller screens */
+  transition: none;
+}
+
+.customer-reviews .card {
+  flex: 0 0 250px;           /* Fixed width per review card */
+  min-width: 250px;
+}
+
+.customer-reviews .card:hover {
+  transform: none;           /* Remove hover transform */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Keep original shadow */
+}
+
+/* Optional: Responsive for mobile */
+@media (max-width: 768px) {
+  .why-choose .cards-container,
+  .customer-reviews .cards-container {
+    flex-direction: column;  /* Stack vertically on small screens */
+    align-items: center;
+  }
+
+  .why-choose .card,
+  .customer-reviews .card {
+    width: 80%;
+    min-width: auto;
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #b19cd9; /* light purple */
+  color: white;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+footer p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 1.5rem;
+}
+
+.social-icons a {
+  color: white;
+  text-decoration: none; /* removes underline */
+  transition: transform 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+  color: #ede7f6; /* lighter lavender on hover */
+  transform: scale(1.2);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cards { flex-direction: column; align-items: center; }
+  .card { width: 80%; }
+  .hero input { width: 90%; }
+  .hamburger { display: flex; }
+  .navbar nav { display: none; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .navbar nav.active { display: flex; }
+}
+
+.booking-history {
+  margin-top: 3rem;
+  padding: 2rem;
+  background: #f3e5f5;
+  border-radius: 12px;
+}
+
+.booking-history h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #4a148c;
+}
+
+.booking-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.booking-card {
+  background: #b19cd9;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  min-width: 200px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.booking-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.booking-card p {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+}
